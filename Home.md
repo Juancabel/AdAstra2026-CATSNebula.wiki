@@ -11,6 +11,8 @@
 - [Corpus Documentos](https://fuerzaaereacolombia-my.sharepoint.com/:f:/g/personal/codefest_adastra_fac_mil_co1/IgC3hH-NTWtWRZG6olk9IxwqAZSmksIJCEIXVT5UoanCkaI?e=AZdMbo)
 ### AI Summary of the document (We can modify it) 
 
+<hr style="border: 3px solid #666;">
+
 # CODEFEST AD ASTRA 2026 — Resumen Etapa 1: Base de Conocimiento
 
 > Especificación Técnica v1.0 (Julio 2026) — Fuerza Aeroespacial Colombiana & Universidad de los Andes
@@ -140,6 +142,8 @@ entrega/
 - ✅ Mantener correspondencia exacta entre IDs internos de FAISS y `chunk_id`/metadata.
 - ✅ El emparejamiento de evaluación es por **contenido** (`text` / `fuente`), no por los IDs internos del equipo.
 - ✅ Documentar y justificar todas las decisiones de diseño en el informe técnico (máx. 8 páginas).
+
+<hr style="border: 3px solid #666;">
 
 ### Brainstorming - Add here any ideas you have! 
 ---
