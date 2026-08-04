@@ -8,7 +8,8 @@
 - Juan Camilo Beltran - jc.beltrang1@uniandes.edu.co
 ---
 ### Important links
-- [Corpus Documentos](https://fuerzaaereacolombia-my.sharepoint.com/:f:/g/personal/codefest_adastra_fac_mil_co1/IgC3hH-NTWtWRZG6olk9IxwqAZSmksIJCEIXVT5UoanCkaI?e=AZdMbo)
+- [Corpus Documents (Original)](https://fuerzaaereacolombia-my.sharepoint.com/:f:/g/personal/codefest_adastra_fac_mil_co1/IgC3hH-NTWtWRZG6olk9IxwqAZSmksIJCEIXVT5UoanCkaI?e=AZdMbo)
+- [Corups Documents (Owned)](https://uniandes-my.sharepoint.com/:f:/g/personal/jc_beltrang1_uniandes_edu_co/IgByKktc1hVJQKr0y56G_mctAS2pzlWUfyoGzjl0uNwfN98?e=fn7FZI)
 ### AI Summary of the document (We can modify it) 
 
 <hr style="border: 3px solid #666;">
