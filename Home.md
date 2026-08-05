@@ -154,4 +154,6 @@ entrega/
 
 #### Technology Stack
 ---
-### Any other section
+### Contratos de entrada y salida.
+
+- [Salida de las fases de preprocesamiento]()
