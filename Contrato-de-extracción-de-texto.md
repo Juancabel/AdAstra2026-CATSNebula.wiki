@@ -1,9 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Contrato 1 — <code>documents.jsonl</code></h1>
-<p><strong>Estado:</strong> definitivo
-<strong>Aplica a:</strong> A (pdf, html, md, csv) y B (json, xlsx, imagen, pbf)
-<strong>Consume:</strong> C (fragmentación)</p>
+
 <hr>
 <h2>1. Qué es</h2>
 <p>Un archivo JSON Lines con <strong>un objeto por archivo del corpus</strong>. Es la salida de
