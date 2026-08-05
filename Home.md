@@ -156,4 +156,4 @@ entrega/
 ---
 ### Contratos de entrada y salida.
 
-- [Salida de las fases de preprocesamiento]()
+- [Salida de las fases de preprocesamiento](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Contrato-de-extracci%C3%B3n-de-texto)
