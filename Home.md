@@ -14,7 +14,8 @@
 <hr style="border: 3px solid #666;">
 
 
-### Índice
+### Index
 
+- [Resumen inicial del proyecto]()
 - [Salida de las fases de preprocesamiento](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Contrato-de-extracci%C3%B3n-de-texto)
 - [Decisiones de extracción - Parte B]()
