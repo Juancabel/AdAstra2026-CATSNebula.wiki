@@ -10,11 +10,11 @@
 ### Important links
 - [Corpus Documents (Original)](https://fuerzaaereacolombia-my.sharepoint.com/:f:/g/personal/codefest_adastra_fac_mil_co1/IgC3hH-NTWtWRZG6olk9IxwqAZSmksIJCEIXVT5UoanCkaI?e=AZdMbo)
 - [Corups Documents (Owned)](https://uniandes-my.sharepoint.com/:f:/g/personal/jc_beltrang1_uniandes_edu_co/IgByKktc1hVJQKr0y56G_mctAS2pzlWUfyoGzjl0uNwfN98?e=fn7FZI)
-### AI Summary of the document (We can modify it) 
 
 <hr style="border: 3px solid #666;">
 
 
-### Contratos de entrada y salida.
+### Índice
 
 - [Salida de las fases de preprocesamiento](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Contrato-de-extracci%C3%B3n-de-texto)
+- [Decisiones de extracción - Parte B]()
