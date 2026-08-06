@@ -16,6 +16,6 @@
 
 ### Index
 
-- [Resumen inicial del proyecto]()
+- [Resumen inicial del proyecto](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Resumen-del-proyecto)
 - [Salida de las fases de preprocesamiento](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Contrato-de-extracci%C3%B3n-de-texto)
 - [Decisiones de extracción - Parte B]()
