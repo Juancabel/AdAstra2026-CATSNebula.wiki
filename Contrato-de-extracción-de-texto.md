@@ -23,11 +23,12 @@ nadie escribe código de ingesta hasta que estos campos estén acordados.</p>
   "title": "Space Debris Environment Report 2025",
   "text": "Texto completo, limpio y normalizado del documento...",
   "extra": {
+    "doc_id_oficial": "F2-ESA-001",
+    "observatorio": "ESA_Space_Debris",
+    "codigo_observatorio": "ESA",
     "url": "https://www.esa.int/...",
-    "date": "2025-06-14",
-    "observatorio": "European Space Agency — Space Debris Office",
-    "codigo_observatorio": "ESA-SDO"
-  }
+    "date": "2025-06-14"
+}
 }
 </code></pre>
 <h3>Campos</h3>
