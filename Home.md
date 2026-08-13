@@ -18,6 +18,6 @@
 
 - [Resumen inicial del proyecto](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Resumen-del-proyecto)
 - [Salida de las fases de preprocesamiento](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Contrato-de-extracci%C3%B3n-de-texto)
-- [Decisiones de extracción]()
+- [Decisiones de extracción](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Decisiones-de-extracci%C3%B3n-de-datos)
 - [Decisiones de chunking](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Decisiones-de-Chunking.)
 - [Decisiones de embedding](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Decisiones-de-embedding.)
