@@ -350,3 +350,95 @@ Razón:
 - reducir regresiones,
 - asegurar que la nueva capa semántica no rompa la base existente,
 - dejar evidencia técnica de que la integración funciona.
+
+
+***
+##Versión final del grafo
+## Grafo de conocimiento y recuperación reforzada
+
+Se implementó una capa adicional de grafo de conocimiento para complementar la base vectorial y mantener la trazabilidad semántica de los resultados entregados. La idea central es que el grafo no reemplaza al índice FAISS ni se vuelve el motor principal de la recuperación: funciona como capa de evidencia, expansión de candidatos y explicación del ranking.
+
+### Qué se añadió
+
+- `knowledge_graph.py`
+  - Extracción de entidades mínimas con normalización de nombres.
+  - Detección de países, organizaciones, tecnologías y eventos.
+  - Construcción de grafo orientado con nodos tipo entidad y aristas tipo relación.
+  - Preservación de `doc_id`, `chunk_id` y evidencia textual en cada arista.
+  - Exportación a GraphML y a tripletas JSONL para inspección y diagnóstico.
+
+- `build_knowledge_graph.py`
+  - Script de construcción reutilizable a partir de chunks reales.
+  - Fallback con chunks demo si el corpus real aún no está disponible.
+  - Salida bajo `entrega/base_vectorial/grafo/`.
+
+- `entrega/generador.py`
+  - Recuperación de entidades en la query.
+  - Búsqueda de vecinos del grafo por relación semántica.
+  - Fusión de documentos vectoriales + candidatos del grafo usando RRF (Reciprocal Rank Fusion).
+  - Generación de evidencia complementaria por documento con referencias del grafo.
+  - Anexo de evidencia del grafo al texto final del fragmento, sin romper el límite duro de 250 palabras.
+
+- `scripts/corrida_grafo.py`
+  - Pipeline único para construir el grafo y, opcionalmente, disparar la generación final de resultados.
+
+### Flujo del sistema
+
+1. Se leen los chunks reales desde `chunk.py`/`data/chunks.jsonl`.
+2. Se extraen entidades y tripletas del texto.
+3. Se arman nodos y aristas con trazabilidad por documento y chunk.
+4. El grafo se exporta a `entrega/base_vectorial/grafo/grafo.graphml` y `tripletas.jsonl`.
+5. La query se analiza para detectar entidades relevantes.
+6. Se recuperan vecinos del grafo y se fusionan con los hits de FAISS mediante RRF.
+7. El ranking final se mantiene vectorial como base, pero con reforzamiento semántico y evidencia explicativa.
+
+### Por qué esta estrategia cumple el reto
+
+La competencia exige una recuperación que no dependa del grafo como motor principal. En esta solución:
+
+- la base es la recuperación vectorial con FAISS;
+- el grafo se usa como fuente adicional de candidatos más relevantes;
+- la evidencia del grafo no reemplaza el contenido del chunk sino que lo acompaña;
+- la salida sigue respetando el esquema strict de `resultados.jsonl`.
+
+Esto mantiene una arquitectura robusta, reproducible y compatible con la etapa del reto, sin introducir dependencias ajenas ni sesgar el ranking principal.
+
+### Decisiones tomadas
+
+1. Mantener el grafo como capa de explicación y reforzamiento.
+   - No se usó un motor de grafos como reemplazo del ranking vectorial.
+   - Esto evita un riesgo alto de degradación del score de recuperación documental.
+
+2. Priorizar una extracción mínima pero útil de entidades y relaciones.
+   - Se usó un NER/RE determinista basado en patrones y normalización.
+   - Es suficiente para detectar dominios clave del reto y para construir evidencia legible.
+
+3. Preservar trazabilidad documental en cada arista.
+   - Cada tripleta conserva `doc_id`, `chunk_id` y `evidence`.
+   - Esto permite explicar por qué un documento aparece reforzado en el resultado final.
+
+4. Usar RRF para la fusión.
+   - El ranking vectorial y los candidatos del grafo viven en escalas distintas, por lo que la fusión por rango es más estable que combinar scores brutos.
+   - Es una estrategia simple, determinista y robusta.
+
+5. No romper compatibilidad con el pipeline existente.
+   - El generador final mantiene el formato requerido por la entrega y la validación del reto.
+   - El grafo queda como capa complementaria, no como requisito crítico del flujo principal.
+
+### Entradas y salidas clave
+
+- Entrada principal: `data/chunks.jsonl`
+- Salida del grafo: `entrega/base_vectorial/grafo/grafo.graphml`
+- Tripletas: `entrega/base_vectorial/grafo/tripletas.jsonl`
+- Evidencia por consulta: `entrega/base_vectorial/grafo/evidencia_consultas.jsonl`
+- Output final: `entrega/resultados.jsonl`
+
+### Comandos de uso
+
+```bash
+python build_knowledge_graph.py data/chunks.jsonl --output entrega/base_vectorial/grafo/grafo.graphml --triplets entrega/base_vectorial/grafo/tripletas.jsonl
+python scripts/corrida_grafo.py --sin-generador
+python entrega/generador.py
+```
+
+La ejecución del pipeline completo queda lista para usarse con chunks reales y con el índice FAISS del proyecto, con la capa del grafo reforzando la explicación y el ranking sin convertirse en su reemplazo.
