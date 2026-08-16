@@ -23,3 +23,4 @@
 - [Decisiones de embedding](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Decisiones-de-embedding.)
 - [Decisiones de recuperación](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Decisiones-de-recuperaci%C3%B3n-y-aumentaci%C3%B3n.)
 - [Limitaciones conocidas de chunking](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Limitaciones-del-Chunking)
+- [Grafo de conocimiento y evidencia semántica](https://github.com/Juancabel/AdAstra2026-CATSNebula/wiki/Wiki:-Grafo-de-conocimiento-y-evidencia-sem%C3%A1ntica-para-CATSNebula)
