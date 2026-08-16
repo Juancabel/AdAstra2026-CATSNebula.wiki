@@ -238,3 +238,122 @@ Esto deja el proyecto preparado para:
 - refinamiento del extractor de relaciones,
 - integración con un modelo de conocimiento más avanzado,
 - y generación de explicabilidad más sólida para la entrega final.
+
+
+***
+##Para el Doc:
+## Decisiones tomadas
+
+### 1) Elegimos un grafo como capa complementaria, no como reemplazo de la base vectorial
+La recuperación principal sigue siendo vectorial con FAISS y embeddings BGE-M3. El grafo no reemplaza esa parte del sistema; añade una segunda capa de evidencia semántica y trazabilidad.
+
+Razón:
+- la base vectorial es muy efectiva para recuperación por similitud,
+- el grafo aporta explicabilidad y relaciones explícitas entre entidades,
+- esto reduce el riesgo de depender de un único mecanismo de ranking.
+
+---
+
+### 2) Se usó un MVP de extracción basado en reglas, no un extractor NER/LLM de producción
+La extracción de tripletas se hizo con patrones de relaciones y heurísticas sobre texto en español.
+
+Razón:
+- evita dependencias pesadas o costosas,
+- permite trabajar con chunks reales del repositorio sin bloquear la entrega,
+- deja una base funcional y trazable que puede evolucionar a un extractor más sofisticado.
+
+Se priorizó:
+- robustez,
+- simplicidad,
+- trazabilidad por documento y chunk.
+
+---
+
+### 3) Se preservó la trazabilidad por documento y chunk en cada arista
+Cada arista del grafo conserva:
+- `doc_id`
+- `chunk_id`
+- `evidence`
+- `relation`
+
+Razón:
+- permite reconstruir el origen exacto de una relación,
+- ayuda a explicar por qué un documento fue relevante para una consulta,
+- evita que el grafo sea solo una estructura abstracta sin vínculo con el corpus.
+
+---
+
+### 4) Se mantuvo la salida del reto intacta y se añadió evidencia como artefacto paralelo
+La salida principal `resultados.jsonl` conserva el esquema requerido por la competencia.
+
+La evidencia del grafo no reemplaza ese esquema; se exporta como sidecar:
+- `entrega/base_vectorial/grafo/evidencia_consultas.jsonl`
+
+Razón:
+- se cumple el criterio del reto,
+- se mejora la explicabilidad sin romper la validación,
+- el pipeline sigue siendo compatible con la entrega oficial.
+
+---
+
+### 5) Se implementó un fallback demo cuando no existen chunks reales
+El script de construcción del grafo intenta usar `data/chunks.jsonl`, pero si no existe, usa un dataset demo.
+
+Razón:
+- permite ejecutar la pipeline en entornos incompletos,
+- evita bloqueos por falta de corpus,
+- mantiene la funcionalidad de la integración incluso antes de tener la base completa.
+
+---
+
+### 6) Se usó un boost leve del grafo en el ranking documental
+El grafo influye en el ranking documental, pero solo como una pequeña señal adicional.
+
+Razón:
+- no queremos romper el comportamiento comprobado del baseline vectorial,
+- se mejora la relevancia cuando coinciden entidades semánticas,
+- la priorización principal sigue siendo la similitud vectorial.
+
+---
+
+### 7) Se decidió exportar GraphML y tripletas JSONL como artefactos operativos
+El grafo se guarda en dos formatos:
+- GraphML para visualización y análisis de grafos,
+- JSONL de tripletas para inspección programática y compatibilidad.
+
+Razón:
+- uno es útil para herramientas de grafos,
+- el otro es más fácil de integrar en pipelines y auditorías.
+
+---
+
+### 8) Se priorizó la reproducibilidad del pipeline
+Se añadió una ruta de ejecución unificada:
+- `python scripts/corrida_grafo.py`
+
+Razón:
+- permite repetir la construcción del grafo y exportar evidencia con un único comando,
+- facilita la validación y futura automatización,
+- mantiene el proceso claro para el equipo.
+
+---
+
+### 9) Se validó con pruebas reales del proyecto
+Se agregaron pruebas para afirmar:
+- extracción de relaciones,
+- trazabilidad documental,
+- serialización del grafo,
+- evidencia del grafo en fragmentos,
+- estructura del artefacto paralelo.
+
+Razón:
+- reducir regresiones,
+- asegurar que la nueva capa semántica no rompa la base existente,
+- dejar evidencia técnica de que la integración funciona.
+
+---
+
+## Conclusión de decisiones
+Las decisiones tomadas apuntan a una integración pragmática: mejorar la explicabilidad y la trazabilidad del sistema sin poner en riesgo la base vectorial ya validada ni la entrega final del reto. El grafo se convirtió en una capa de apoyo útil, verificable y extensible, pero no dominante.
+
+Si quieres, te puedo dejar esta misma sección en un formato aún más “wiki markdown” listo para pegar tal cual.
